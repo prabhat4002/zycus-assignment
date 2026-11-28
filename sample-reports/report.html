@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Run 20261128-120646-bad5f2</title>
+<style>body{font-family:sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:8px;text-align:left}.PASSED{color:green;font-weight:bold}.FAILED{color:red;font-weight:bold}.WARN{color:#b45309;font-weight:bold}</style></head>
+<body><h1>Mini CI/CD Run Report — <span class='FAILED'>FAILED</span></h1>
+<p><a href='/'>All Runs & Downloads</a></p>
+<h2>Run Metadata</h2><table>
+<tr><th>Run ID</th><td>20261128-120646-bad5f2</td><th>Trigger Time</th><td>2026-11-28T12:06:46.790388+00:00</td></tr>
+<tr><th>Repo</th><td>https://github.com/prabhat4002/simple-flask-api-container</td><th>Branch/Ref</th><td>broken-tests</td></tr>
+<tr><th>Commit SHA</th><td><code>dc7aa94935a4a930c651989624935c4f528318c5</code></td><th>Author</th><td>Prabhat Shankar &lt;138793913+prabhat4002@users.noreply.github.com&gt;</td></tr>
+<tr><th>Message</th><td colspan='3'>Add test for intentional failure case</td></tr></table>
+<h2>Lint Report (ruff)</h2><p>Policy: non-blocking (recorded) | Issues: 0</p><pre>All checks passed!<br>warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `src\pyproject.toml`:<br>  - &#x27;select&#x27; -&gt; &#x27;lint.select&#x27;</pre>
+<h2>Test Report (pytest)</h2><p>Run: 4 | Passed: 3 | Failed: 1 | Skipped: 0</p><pre>____________________________ test_intentional_fail ____________________________
+
+    def test_intentional_fail():
+&gt;       assert False
+E       assert False
+
+tests\api_test.py:29: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/api_test.py::test_intentional_fail - assert False
+1 failed, 3 passed in 0.26s</pre>
+<h2>Stage Timings (Total: 3.248s)</h2><table><tr><th>Stage</th><th>Status</th><th>Start</th><th>End</th><th>Duration</th><th>Details</th></tr><tr><td>checkout</td><td>PASSED</td><td>2026-11-28T12:06:46.790406+00:00</td><td>2026-11-28T12:06:48.445563+00:00</td><td>1.655s</td><td>Checked out dc7aa94935a4</td></tr><tr><td>lint</td><td>PASSED</td><td>2026-11-28T12:06:48.445584+00:00</td><td>2026-11-28T12:06:48.605456+00:00</td><td>0.16s</td><td>0 lint issue(s)</td></tr><tr><td>test</td><td>FAILED</td><td>2026-11-28T12:06:48.605469+00:00</td><td>2026-11-28T12:06:50.038601+00:00</td><td>1.433s</td><td>____________________________ test_intentional_fail ____________________________
+
+    def test_intentional_fail():
+&gt;       assert False
+E       assert False
+
+tests\api_test.py:29: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/api_test.py::test_intentional_fail - assert False
+1 failed, 3 passed in 0.26s</td></tr><tr><td>build</td><td>SKIPPED</td><td>2026-11-28T12:06:50.038610+00:00</td><td>2026-11-28T12:06:50.038612+00:00</td><td>0.0s</td><td>Skipped due to test failure</td></tr><tr><td>package</td><td>SKIPPED</td><td>2026-11-28T12:06:50.038614+00:00</td><td>2026-11-28T12:06:50.038616+00:00</td><td>0.0s</td><td>Skipped due to test failure</td></tr><tr><td>publish</td><td>SKIPPED</td><td>2026-11-28T12:06:50.038618+00:00</td><td>2026-11-28T12:06:50.038619+00:00</td><td>0.0s</td><td>Skipped due to test failure</td></tr><tr><td>report</td><td>PASSED</td><td>2026-11-28T12:06:50.524079+00:00</td><td>2026-11-28T12:06:50.524091+00:00</td><td>0.485s</td><td>Generated JSON &amp; HTML reports</td></tr></table>
+<h2>Published Artifacts</h2><p><b>Image:</b> None | <b>Digest:</b> <code>None</code> | <b>Size:</b> None</p>
+<table><tr><th>Name</th><th>Version</th><th>Size</th><th>SHA-256</th><th>Run ID</th><th>Link</th></tr><tr><td colspan='6'>No artifacts published</td></tr></table>
+<h2>Environment</h2><pre>{
+  &quot;python&quot;: &quot;3.14.7&quot;,
+  &quot;docker&quot;: &quot;not installed ([WinError 2] The system cannot find the file specified)&quot;,
+  &quot;ruff&quot;: &quot;ruff 0.17.6&quot;,
+  &quot;pytest&quot;: &quot;pytest 9.2.0&quot;
+}</pre></body></html>

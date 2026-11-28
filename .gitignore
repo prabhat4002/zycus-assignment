@@ -1,0 +1,5 @@
+﻿workspaces/
+artifacts/
+reports/
+__pycache__/
+*.pyc
