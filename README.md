@@ -13,21 +13,37 @@ Self-hosted local CI/CD runner built in Python (`src/ci.py`) that clones a GitHu
 - **Code Quality & Testing:** Ruff (linter), Pytest (unit test runner)
 - **Packaging & Registry:** Tarfile + SHA-256 checksums, Docker / `registry:2` (`docker-compose.yml`)
 
-## Run in Under 3 Commands (Docker-Installed Machine)
-1. `docker compose up -d && pip install -r requirements.txt`
-2. `python src/ci.py run --repo https://github.com/pamelafox/simple-flask-api-container --ref main`
-3. `python src/ci.py serve --port 8080`
+## How This Can Be Tested on a New Machine
+1. Clone this repository and open a terminal inside it:
+   ```text
+   git clone [https://github.com/prabhat4002/zycus-assignment.git](https://github.com/prabhat4002/zycus-assignment.git)
+   cd zycus-assignment
+   ```
+2. Install Python dependencies (and start the local Docker registry if Docker is installed):
+   ```text
+   pip install -r requirements.txt
+   ```
+   *(Optional when Docker is available: `docker compose up -d`.)*
+3. Run `src/ci.py` against a target repository and branch:
+   ```text
+   python src/ci.py run --repo [https://github.com/prabhat4002/simple-flask-api-container](https://github.com/prabhat4002/simple-flask-api-container) --ref main
+   ```
+4. Launch the dashboard and open `http://localhost:8080` in a browser:
+   ```text
+   python src/ci.py serve --port 8080
+   ```
 
 *(Note: On Windows environments without `python` on `PATH`, substitute `C:\Users\zycus\AppData\Local\Python\bin\python.exe` for `python`.)*
 
-## Failure-Path Testing
-- **Upstream passing run (`main`):**
-  `python src/ci.py run --repo https://github.com/pamelafox/simple-flask-api-container --ref main`
+## How We Tested
+Ran `src/ci.py` across each branch on `https://github.com/prabhat4002/simple-flask-api-container` and inspected the generated reports on the dashboard:
+- **Passing run (`main`):**
+  `python src/ci.py run --repo https://github.com/prabhat4002/simple-flask-api-container --ref main`
   Passes all stages and publishes artifacts.
-- **Fork non-blocking lint check (`lint-issues`):**
+- **Non-blocking lint check (`lint-issues`):**
   `python src/ci.py run --repo https://github.com/prabhat4002/simple-flask-api-container --ref lint-issues`
   Records `ruff` warnings in the report without blocking tests or packaging.
-- **Fork fail-fast test gate (`broken-tests`):**
+- **Fail-fast test gate (`broken-tests`):**
   `python src/ci.py run --repo https://github.com/prabhat4002/simple-flask-api-container --ref broken-tests`
   Fails fast at `pytest`, skips packaging/publishing, and records the failure report.
 
